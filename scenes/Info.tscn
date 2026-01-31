@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://co54i4wee6tyg"]
+
+[ext_resource type="Script" uid="uid://fo7xqu0360f2" path="res://scripts/info.gd" id="1_o8i12"]
+[ext_resource type="Texture2D" uid="uid://cfmu5djfaus1r" path="res://assets/maps/freeversion.png" id="2_e34te"]
+[ext_resource type="FontFile" uid="uid://ch8pmna46sgt3" path="res://assets/fonts/Firlest-Regular.otf" id="3_gign5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mwfav"]
+atlas = ExtResource("2_e34te")
+region = Rect2(121, 194, 33, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bb450"]
+size = Vector2(36, 12)
+
+[node name="Info" type="Node2D" unique_id=256310563]
+z_index = 10
+y_sort_enabled = true
+script = ExtResource("1_o8i12")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1015998170]
+z_index = 10
+y_sort_enabled = true
+texture = SubResource("AtlasTexture_mwfav")
+
+[node name="Control" type="Control" parent="." unique_id=162713304]
+z_index = 10
+y_sort_enabled = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="ChangeFilterTip" type="RichTextLabel" parent="Control" unique_id=1212307184]
+z_index = 10
+y_sort_enabled = true
+layout_mode = 0
+offset_left = -62.0
+offset_top = -42.0
+offset_right = 64.0
+offset_bottom = 43.0
+theme_override_fonts/normal_font = ExtResource("3_gign5")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+tab_size = 13
+vertical_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="." unique_id=354186141]
+z_index = 10
+y_sort_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1164174687]
+z_index = 10
+y_sort_enabled = true
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_bb450")
+
+[node name="Timer" type="Timer" parent="." unique_id=697114976]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

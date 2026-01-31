@@ -22,6 +22,9 @@ func show_red_only():
 	get_tree().call_group("red_filter_items", "show")
 	get_tree().call_group("red_filter_disappear", "hide")
 	get_tree().call_group("blue_filter_disappear", "show")
+	
+	get_tree().call_group("red_filter_disappear", "set", "disabled", true)
+	get_tree().call_group("blue_filter_disappear", "set", "disabled", false)
 
 func show_blue_only():
 	# UI/Filter Logic
@@ -33,6 +36,9 @@ func show_blue_only():
 	get_tree().call_group("blue_filter_items", "show")
 	get_tree().call_group("red_filter_disappear", "show")
 	get_tree().call_group("blue_filter_disappear", "hide")
+	
+	get_tree().call_group("red_filter_disappear", "set", "disabled", false)
+	get_tree().call_group("blue_filter_disappear", "set", "disabled", true)
 
 func show_all():
 	# UI/Filter Logic: Hide both overlay filters
@@ -40,10 +46,15 @@ func show_all():
 	blue_filter.hide()
 	
 	# World Logic: Show everything
+	get_tree().call_group("red_filter_disappear", "set", "disabled", true)
+	get_tree().call_group("blue_filter_disappear", "set", "disabled", true)
+	
 	get_tree().call_group("red_filter_items", "show")
 	get_tree().call_group("blue_filter_items", "show")
 	get_tree().call_group("red_filter_disappear", "show")
 	get_tree().call_group("blue_filter_disappear", "show")
+	
+	
 	
 func default():
 	# UI/Filter Logic: Hide both overlay filters
@@ -55,3 +66,6 @@ func default():
 	get_tree().call_group("blue_filter_items", "hide")
 	get_tree().call_group("red_filter_disappear", "show")
 	get_tree().call_group("blue_filter_disappear", "show")
+	
+	get_tree().call_group("red_filter_disappear", "set", "disabled", false)
+	get_tree().call_group("blue_filter_disappear", "set", "disabled", false)

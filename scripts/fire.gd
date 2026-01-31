@@ -28,13 +28,12 @@ func _ready():
 	
 	# Fix Z-sorting so fires appear correctly
 	z_index = 1
-	
 	randomize_and_start_timer()
 
 # --- DAMAGE LOGIC ---
 
 func _on_body_entered(body):
-	if body.name == "PlayerNode" and self.visible:
+	if body.name == "PlayerNode":
 		player_in_range = body
 		damage_timer.start()
 		player_in_range.take_damage(damage_amount)
@@ -45,7 +44,7 @@ func _on_body_exited(body):
 		damage_timer.stop()
 
 func _on_timer_timeout():
-	if player_in_range and self.visible:
+	if player_in_range:
 		player_in_range.take_damage(damage_amount)
 
 # --- EXTINGUISH LOGIC (FIXED) ---
@@ -90,27 +89,46 @@ func stop_extinguishing():
 	anim.modulate = Color(1, 1, 1)
 
 func _on_extinguish_success():
-	# Disable collisions immediately so it doesn't block new fires or hit player
-	set_deferred("monitoring", false)
-	set_deferred("monitorable", false)
+	# 1. Disable Area2D properties (using 'area' reference from your root script)
+	area.set_deferred("monitoring", false)
+	area.set_deferred("monitorable", false)
 	
 	damage_timer.stop()
 	ext_timer.stop()
 	
+	# 2. Play animation and wait
 	anim.play("end")
 	await anim.animation_finished
+	
+	# 3. Remove the fire
 	queue_free()
+	
+	# 4. Check if this was the last fire in the group.
+	# We use 'call_deferred' to wait until the current fire is truly gone 
+	# from the tree before counting.
+	check_all_fires_gone.call_deferred()
+
+func check_all_fires_gone():
+	# Use your existing FILTER_GROUP variable to check the count
+	var remaining_red_fires = get_tree().get_nodes_in_group("red_filter_items")
+	var remaining_blue_fires = get_tree().get_nodes_in_group("blue_filter_items")
+	var remaining_fires = remaining_red_fires.size() + remaining_blue_fires.size()
+	
+	# If count is 0 (or 1 if this function runs split-second before free)
+	if remaining_fires <= 3:
+		# Tell the obstacle group to clear the path
+		get_tree().call_group("obstacle", "remove_obstacle")
 
 # --- SPREADING LOGIC (FIXED) ---
 
 func randomize_and_start_timer():
-	if fire_spread:
-		spread_timer.wait_time = randf_range(5.0, 10.0)
-		spread_timer.start()
+	#if fire_spread:
+	spread_timer.wait_time = randf_range(5.0, 10.0)
+	spread_timer.start()
 
 func _on_spread_timer_timeout():
 	# Optimization: check group size before doing heavy math
-	if get_tree().get_nodes_in_group(FILTER_GROUP).size() < 50:
+	if get_tree().get_nodes_in_group(FILTER_GROUP).size() < 50 and fire_spread:
 		spread_fire()
 	randomize_and_start_timer()
 
