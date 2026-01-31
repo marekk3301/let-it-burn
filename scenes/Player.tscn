@@ -254,9 +254,21 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tk6la"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(1, 0, 0)
+spread = 5.0
+initial_velocity_min = 150.0
+initial_velocity_max = 250.0
+gravity = Vector3(0, 0, 0)
+color = Color(0, 0.91764706, 1, 1)
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.5
+
 [node name="Node2D" type="Node2D" unique_id=1961202949]
 
-[node name="PlayerNode" type="CharacterBody2D" parent="." unique_id=1056765423]
+[node name="PlayerNode" type="CharacterBody2D" parent="." unique_id=1056765423 groups=["player"]]
 script = ExtResource("1_kpjcp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerNode" unique_id=1910256343]
@@ -272,3 +284,18 @@ position_smoothing_enabled = true
 position = Vector2(0, -21)
 sprite_frames = SubResource("SpriteFrames_jatw7")
 animation = &"run_w"
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="PlayerNode" unique_id=1680537716]
+top_level = true
+position = Vector2(0, -24)
+amount = 20
+lifetime = 0.5
+explosiveness = 0.03
+randomness = 0.1
+trail_lifetime = 0.01
+trail_sections = 2
+trail_section_subdivisions = 1
+process_material = SubResource("ParticleProcessMaterial_tk6la")
+
+[node name="Muzzle" type="Node2D" parent="PlayerNode" unique_id=691682954]
+position = Vector2(-10, -20)

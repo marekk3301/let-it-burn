@@ -361,12 +361,67 @@ texture_region_size = Vector2i(32, 32)
 5:9/size_in_atlas = Vector2i(1, 2)
 5:9/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c01mt"]
+texture = ExtResource("2_nxtc6")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+6:3/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+6:5/0 = 0
+0:6/0 = 0
+2:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_trn2v"]
 tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_lgr22")
+sources/1 = SubResource("TileSetAtlasSource_c01mt")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_glv2v"]
-size = Vector2(510, 32)
+size = Vector2(496, 7.999998)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cm0pq"]
 atlas = ExtResource("4_q8u5g")
@@ -380,56 +435,108 @@ size = Vector2(128, 8)
 
 [node name="Main" type="Node2D" unique_id=209115946]
 y_sort_enabled = true
+position = Vector2(-648, -168)
 script = ExtResource("1_c01mt")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1557156788]
+[node name="WorldContent" type="Node2D" parent="." unique_id=1373414267]
+y_sort_enabled = true
+
+[node name="TileMapLayer" type="TileMapLayer" parent="WorldContent" unique_id=1557156788 groups=["player"]]
 z_index = -1
 tile_map_data = PackedByteArray("AAABAP//AQAAAAMAAAABAAAAAQABAAUAAAACAAAAAQABAAcAAAADAAAAAQAAAAYAAAADAP//AQAFAAAAAAACAP//AQAHAAAAAAACAP7/AQAAAAEAAAABAAEAAQAAAAcAAAACAAEAAQABAAcAAAADAAEAAQAAAAcAAAAEAAAAAQABAAYAAAAFAP//AQAFAAMAAAAFAP7/AQAEAAEAAAAEAP7/AQAFAAAAAAADAP7/AQAFAAAAAAABAP7/AQAAAAEAAAAAAP//AQAEAAMAAAD//wAAAQAHAAAAAAD//wEAAQABAAUAAAD//wIAAQAAAAcAAAD//wMAAQADAAMAAAAAAAQAAQAEAAIAAAABAAQAAQAFAAIAAAACAAQAAQAFAAMAAAADAAQAAQAHAAIAAAAEAAQAAQABAAIAAAAFAAMAAQABAAEAAAAGAAIAAQAHAAEAAAAHAAEAAQABAAUAAAAHAAAAAQAGAAEAAAAGAP//AQAAAAAAAAAGAP7/AQACAAIAAAAFAP3/AQAAAAIAAAAEAP3/AQAAAAEAAAADAPz/AQAEAAEAAAACAP3/AQAFAAAAAAABAP3/AQAFAAEAAAAAAP7/AQACAAEAAAD/////AQAFAAAAAAD+/wEAAQAAAAUAAAD+/wIAAQABAAQAAAAAAAMAAQAFAAIAAAABAAMAAQABAAIAAAACAAMAAQACAAEAAAADAAIAAQAGAAEAAAAEAAEAAQABAAYAAAAFAAAAAQAAAAYAAAAAAAAAAQAGAAMAAAD+/wMAAQAFAAEAAAD+/wQAAQAHAAEAAAD//wQAAQADAAAAAAACAAIAAQAGAAAAAAAEAP//AQADAAEAAAADAAMAAQABAAAAAAAEAAMAAQAFAAEAAAAFAAIAAQAHAAMAAAAIAAAAAQAHAAMAAAAJAP//AQAGAAIAAAAIAP7/AQAFAAIAAAAHAP7/AQAEAAMAAAACAAUAAQABAAAAAAACAAYAAQAAAAMAAAADAAYAAQAAAAIAAAAEAAUAAQAEAAMAAAAFAAUAAQABAAEAAAAGAAUAAQAEAAAAAAAHAAQAAQAHAAEAAAAIAAQAAQAFAAEAAAAJAAQAAQAEAAIAAAAKAAMAAQABAAQAAAAKAAIAAQABAAUAAAALAAEAAQACAAMAAAAKAAEAAQABAAcAAAAJAAAAAQAEAAEAAAAIAAEAAQAAAAYAAAAGAAEAAQABAAcAAAAEAAIAAQAFAAMAAAAFAAEAAQAAAAUAAAAGAAAAAQABAAYAAAABAAIAAQAAAAIAAAAAAAIAAQACAAMAAAD9/wMAAQAAAAUAAAAAAAEAAQABAAcAAAD8/wQAAQAHAAMAAAD8/wUAAQADAAAAAAD9/wUAAQACAAMAAAD+/wUAAQAGAAMAAAD//wUAAQAGAAIAAAAFAAQAAQAAAAMAAAAGAAQAAQACAAEAAAADAAUAAQACAAAAAAABAAUAAQABAAEAAAAAAAYAAQAFAAMAAAD//wYAAQAGAAMAAAABAAYAAQAEAAIAAAD+/wYAAQAEAAEAAAAAAAUAAQABAAIAAAD9/wYAAQAEAAAAAAD8/wYAAQAAAAAAAAD9/wQAAQABAAEAAAD8/wMAAQAAAAUAAAD8/wIAAQAAAAcAAAD8/wEAAQADAAMAAAD8/wAAAQAFAAEAAAD8////AQAGAAAAAAD8//7/AQACAAIAAAD8//3/AQAAAAAAAAD8//z/AQAHAAIAAAD9//z/AQABAAEAAAD+//z/AQACAAEAAAD///z/AQAEAAIAAAAAAPz/AQAGAAMAAAABAPz/AQABAAEAAAACAPz/AQAHAAIAAAAEAPz/AQABAAIAAAAFAPz/AQADAAEAAAAGAPz/AQAEAAIAAAAHAPz/AQAAAAMAAAAIAPz/AQAAAAEAAAAJAPz/AQADAAEAAAAKAPz/AQABAAIAAAALAPz/AQAEAAAAAAALAP3/AQAFAAMAAAALAP7/AQACAAAAAAALAP//AQAGAAIAAAALAAAAAQACAAAAAAALAAIAAQABAAYAAAALAAMAAQABAAQAAAALAAQAAQABAAIAAAALAAUAAQAGAAEAAAALAAYAAQACAAAAAAALAAcAAQAGAAEAAAAKAAYAAQAGAAAAAAAJAAYAAQABAAMAAAAIAAYAAQAFAAEAAAAHAAYAAQADAAAAAAAGAAYAAQAGAAEAAAAFAAYAAQABAAAAAAAEAAYAAQAHAAMAAAD8/wcAAQACAAIAAAD9/wcAAQAFAAAAAAD+/wcAAQABAAAAAAD//wcAAQAEAAMAAAAAAAcAAQAGAAAAAAABAAcAAQACAAEAAAACAAcAAQAFAAEAAAADAAcAAQAGAAEAAAAEAAcAAQAEAAIAAAAFAAcAAQAEAAIAAAAGAAcAAQACAAEAAAAHAAcAAQAGAAIAAAAIAAcAAQAEAAMAAAAJAAcAAQAFAAEAAAAKAAcAAQAEAAEAAAAKAAUAAQAHAAEAAAAKAAQAAQAEAAEAAAAJAAMAAQAEAAIAAAAIAAUAAQABAAEAAAAHAAUAAQAHAAAAAAAJAAUAAQAAAAEAAAAIAAMAAQAHAAIAAAAHAAIAAQAGAAMAAAAGAAMAAQABAAEAAAAHAAMAAQADAAAAAAAIAAIAAQABAAcAAAAJAAIAAQAAAAYAAAAKAAAAAQAGAAEAAAAJAAEAAQABAAcAAAAKAP//AQAEAAAAAAAKAP7/AQAGAAEAAAAJAP7/AQAEAAIAAAAJAP3/AQACAAAAAAAKAP3/AQAHAAEAAAAHAP3/AQABAAEAAAAGAP3/AQAFAAMAAAAIAP3/AQAGAAIAAAAHAP//AQACAAMAAAAIAP//AQACAAMAAAADAP3/AQAAAAEAAAAAAP3/AQABAAMAAAD///3/AQADAAEAAAD+//7/AQAAAAAAAAD9//7/AQAFAAMAAAD9////AQAHAAEAAAD+//3/AQADAAEAAAD+////AQACAAMAAAD///7/AQADAAAAAAD9/wAAAQAGAAAAAAD+/wAAAQADAAEAAAD9/wEAAQAFAAIAAAD9/wIAAQABAAQAAAD9//3/AQAAAAMAAAA=")
 tile_set = SubResource("TileSet_3dxm6")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2118960479]
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldContent" unique_id=2118960479]
 y_sort_enabled = true
 
-[node name="TileMapLayer" type="TileMapLayer" parent="StaticBody2D" unique_id=2099813698]
+[node name="TileMapLayer" type="TileMapLayer" parent="WorldContent/StaticBody2D" unique_id=2099813698]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAALAPz/AAACAAkAAAAKAPz/AAAGAAYAAAAJAPz/AAACAAkAAAAIAPz/AAABAAkAAAAHAPz/AAAGAAYAAAAGAPz/AAABAAkAAAAFAPz/AAACAAkAAAAEAPz/AAAGAAYAAAADAPz/AAACAAkAAAACAPz/AAABAAkAAAABAPz/AAAGAAYAAAAAAPz/AAABAAkAAAD///z/AAACAAkAAAD+//z/AAAGAAYAAAD9//z/AAACAAkAAAD8//z/AAABAAkAAAA=")
+tile_map_data = PackedByteArray("AAALAPz/AAACAAkAAAAKAPz/AAAGAAYAAAAJAPz/AAACAAkAAAAIAPz/AAABAAkAAAAHAPz/AAAGAAYAAAAGAPz/AAABAAkAAAAFAPz/AAACAAkAAAAEAPz/AAAGAAYAAAADAPz/AAACAAkAAAACAPz/AAABAAkAAAABAPz/AAAGAAYAAAAAAPz/AAABAAkAAAD///z/AAACAAkAAAD+//z/AAAGAAYAAAD9//z/AAACAAkAAAD8//z/AAABAAkAAAD8/wgAAQACAAAAAAAMAAgAAQACAAAAAAALAAgAAQAAAAAAAAD7/wgAAQAAAAAAAAAMAAkAAQACAAEAAAALAAkAAQAAAAEAAAD7/wkAAQAAAAEAAAD8/wkAAQACAAEAAAA=")
 tile_set = SubResource("TileSet_trn2v")
 y_sort_origin = 32
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=552102882]
+[node name="TileMapLayer2" type="TileMapLayer" parent="WorldContent/StaticBody2D" unique_id=1730624319]
 y_sort_enabled = true
-position = Vector2(129, -80)
+tile_map_data = PackedByteArray("AAD8//z/AAAJAAEAAAD8//3/AAAJAAIAAAD8//7/AAAJAAMAAAD8////AAAJAAEAAAD8/wAAAAAJAAIAAAD8/wEAAAAJAAMAAAD8/wIAAAAJAAEAAAD8/wMAAAAJAAIAAAD8/wQAAAAJAAMAAAD8/wUAAAAJAAEAAAD8/wYAAAAJAAIAAAD8/wcAAAAJAAMAAAALAPz/AAAKAAEAAAALAP3/AAAKAAIAAAALAP7/AAAKAAMAAAALAP//AAAKAAEAAAALAAAAAAAKAAIAAAALAAEAAAAKAAMAAAALAAIAAAAKAAEAAAALAAMAAAAKAAIAAAALAAQAAAAKAAMAAAALAAUAAAAKAAEAAAALAAYAAAAKAAIAAAALAAcAAAAKAAMAAAD8/wgAAAANAAIAAAALAAgAAAAMAAIAAAD+/wgAAAACAAMAAAD+/wkAAAACAAQAAAD9/wgAAAACAAMAAAD9/wkAAAACAAQAAAD//wgAAAACAAMAAAD//wkAAAACAAQAAAAAAAgAAAACAAMAAAAAAAkAAAACAAQAAAABAAgAAAACAAMAAAABAAkAAAACAAQAAAACAAgAAAACAAMAAAACAAkAAAACAAQAAAADAAgAAAACAAMAAAADAAkAAAACAAQAAAAEAAgAAAACAAMAAAAEAAkAAAACAAQAAAAFAAgAAAACAAMAAAAFAAkAAAACAAQAAAAGAAgAAAACAAMAAAAGAAkAAAACAAQAAAAHAAgAAAACAAMAAAAHAAkAAAACAAQAAAAIAAgAAAACAAMAAAAIAAkAAAACAAQAAAAJAAgAAAACAAMAAAAJAAkAAAACAAQAAAAKAAgAAAACAAMAAAAKAAkAAAACAAQAAAD7/wgAAAAMAAIAAAAMAAgAAAANAAIAAAD7/woAAAAMAAMAAAD8/woAAAANAAMAAAD7/wsAAAAMAAQAAAD8/wsAAAANAAQAAAALAAoAAAAMAAMAAAAMAAoAAAANAAMAAAALAAsAAAAMAAQAAAAMAAsAAAANAAQAAAALAAkAAAAJAAEAAAD7/wkAAAAJAAEAAAD8/wkAAAAKAAEAAAAMAAkAAAAKAAEAAAA=")
+tile_set = SubResource("TileSet_trn2v")
+y_sort_origin = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldContent/StaticBody2D" unique_id=552102882]
+y_sort_enabled = true
+position = Vector2(129, -84)
 shape = SubResource("RectangleShape2D_glv2v")
 
-[node name="Player" parent="." unique_id=1961202949 instance=ExtResource("5_lhr70")]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="WorldContent/StaticBody2D" unique_id=432780670]
 y_sort_enabled = true
-position = Vector2(160, 104)
+position = Vector2(128, 304)
+shape = SubResource("RectangleShape2D_glv2v")
 
-[node name="RedWall" type="StaticBody2D" parent="." unique_id=1821593243 groups=["blue_filter_items"]]
-position = Vector2(0, 64)
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="WorldContent/StaticBody2D" unique_id=3215035]
+y_sort_enabled = true
+position = Vector2(-124.000015, 104)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_glv2v")
 
-[node name="Sprite2D" type="Sprite2D" parent="RedWall" unique_id=1308399886]
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="WorldContent/StaticBody2D" unique_id=1070164621]
+y_sort_enabled = true
+position = Vector2(380, 104)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_glv2v")
+
+[node name="Player" parent="WorldContent" unique_id=1961202949 instance=ExtResource("5_lhr70")]
+y_sort_enabled = true
+
+[node name="RedWall" type="StaticBody2D" parent="WorldContent" unique_id=1821593243 groups=["red_filter_disappear"]]
+position = Vector2(-56, 16)
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldContent/RedWall" unique_id=1308399886]
 modulate = Color(1, 0.49803922, 0.49803922, 1)
 position = Vector2(0, -32)
 texture = SubResource("AtlasTexture_cm0pq")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="RedWall" unique_id=143391444]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="WorldContent/RedWall" unique_id=143391444]
 y_sort_enabled = true
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_fos0i")
 
-[node name="BlueWall" type="StaticBody2D" parent="." unique_id=1384950732 groups=["red_filter_items"]]
-position = Vector2(256, 64)
+[node name="BlueWall" type="StaticBody2D" parent="WorldContent" unique_id=1384950732 groups=["blue_filter_disappear"]]
+position = Vector2(312, 16)
 
-[node name="Sprite2D" type="Sprite2D" parent="BlueWall" unique_id=458808244]
+[node name="Sprite2D" type="Sprite2D" parent="WorldContent/BlueWall" unique_id=458808244]
 modulate = Color(0.5019608, 0.5019608, 1, 1)
 position = Vector2(0, -32)
 texture = SubResource("AtlasTexture_cm0pq")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="BlueWall" unique_id=272385160]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="WorldContent/BlueWall" unique_id=272385160]
 y_sort_enabled = true
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_3dxm6")
 
-[node name="Fire" parent="." unique_id=1153003675 instance=ExtResource("6_wp0k4")]
+[node name="Fire" parent="WorldContent" unique_id=1153003675 instance=ExtResource("6_wp0k4")]
+y_sort_enabled = true
 position = Vector2(248, 80)
+
+[node name="FilterLayer" type="CanvasLayer" parent="." unique_id=1210091437]
+
+[node name="RedFilter" type="ColorRect" parent="FilterLayer" unique_id=704389106]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0, 0, 0.49803922)
+
+[node name="BlueFilter" type="ColorRect" parent="FilterLayer" unique_id=1907309015]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 1, 0.49803922)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1869981179]
+visible = false

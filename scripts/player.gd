@@ -5,6 +5,21 @@ extends CharacterBody2D
 const SPEED = 175.0
 @onready var anim = $AnimatedSprite2D
 
+const MAX_WATER_DIST = 120.0 # Maximum reach of your hose
+@onready var water_particles = $GPUParticles2D
+
+@onready var muzzle = $Muzzle
+var muzzle_positions = {
+	"s":  Vector2(-10, -10),
+	"n":  Vector2(10, -10),
+	"e":  Vector2(0, -10),
+	"w":  Vector2(0, -10),
+	"se": Vector2(-7, -10),
+	"sw": Vector2(-7, -15),
+	"ne": Vector2(8, -10),
+	"nw": Vector2(5, -15),
+}
+
 # We store the last direction string to know which idle to play
 var last_dir = "s"
 
@@ -27,6 +42,8 @@ func _physics_process(_delta):
 		var mouse_pos = get_global_mouse_position()
 		var angle_to_mouse = global_position.angle_to_point(mouse_pos)
 		final_dir_string = get_direction_from_angle(angle_to_mouse)
+		if muzzle_positions.has(final_dir_string):
+			$Muzzle.position = muzzle_positions[final_dir_string]
 		anim.play("idle_" + final_dir_string)
 
 func get_direction_from_angle(angle):
@@ -58,3 +75,30 @@ func die():
 	print("Player died!")
 	# You can restart the scene or play an animation here
 	get_tree().reload_current_scene()
+
+#------------WATER------------
+
+func _process(_delta):
+	var mouse_pos = get_global_mouse_position()
+	
+	# 1. Align particles to muzzle
+	water_particles.global_position = muzzle.global_position
+	water_particles.look_at(mouse_pos)
+	
+	# 2. Check distance for gameplay (from center/feet)
+	var dist_to_player = global_position.distance_to(mouse_pos)
+	var is_in_range = dist_to_player <= MAX_WATER_DIST
+	
+	# 3. Calculate visual lifetime (from Muzzle to Mouse)
+	var visual_dist = muzzle.global_position.distance_to(mouse_pos)
+	# Speed must match your ParticleProcessMaterial 'Initial Velocity'
+	var particle_speed = 300.0 
+	water_particles.lifetime = visual_dist / particle_speed
+	
+	# 4. Toggle emission
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and is_in_range:
+		water_particles.emitting = true
+	else:
+		water_particles.emitting = false
+	#water_particles.global_position = $Muzzle.global_position
+	#water_particles.look_at(get_global_mouse_position())
