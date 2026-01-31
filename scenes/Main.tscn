@@ -887,7 +887,7 @@ shape = SubResource("RectangleShape2D_bjd11")
 
 [node name="Player" parent="WorldContent" unique_id=1961202949 instance=ExtResource("5_lhr70")]
 y_sort_enabled = true
-position = Vector2(-64, 72)
+position = Vector2(-44, 24)
 
 [node name="RedFire2" parent="WorldContent" unique_id=2082998505 instance=ExtResource("6_wp0k4")]
 y_sort_enabled = true

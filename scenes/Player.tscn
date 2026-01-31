@@ -41,6 +41,11 @@
 [ext_resource type="Texture2D" uid="uid://dfvcvnecj4k25" path="res://assets/player/west/frame_001.png" id="39_rgh0j"]
 [ext_resource type="Texture2D" uid="uid://xgevr5gfgdoe" path="res://assets/player/west/frame_002.png" id="40_lb7c1"]
 [ext_resource type="Texture2D" uid="uid://2lucxq55exby" path="res://assets/player/west/frame_003.png" id="41_4hdro"]
+[ext_resource type="Texture2D" uid="uid://bs0jgfcvyp70p" path="res://assets/misc/mask.png" id="42_yrxk4"]
+[ext_resource type="Texture2D" uid="uid://bdxxi3l1vba8k" path="res://assets/misc/hearts.png" id="43_x2u8p"]
+[ext_resource type="Script" uid="uid://dmprae277b3uq" path="res://scripts/health.gd" id="44_qv10x"]
+[ext_resource type="Texture2D" uid="uid://bm80ur3abqlx1" path="res://assets/buttons/freeversion.png" id="45_qdxpi"]
+[ext_resource type="Script" uid="uid://drcbrypss1pu5" path="res://scenes/exit_button.gd" id="46_7b437"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kpjcp"]
 radius = 1.0
@@ -266,6 +271,19 @@ collision_mode = 1
 collision_friction = 0.0
 collision_bounce = 0.5
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_qv10x"]
+resource_local_to_scene = true
+atlas = ExtResource("43_x2u8p")
+region = Rect2(0, 0, 17, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8nyu3"]
+atlas = ExtResource("45_qdxpi")
+region = Rect2(65, 97, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_priom"]
+atlas = ExtResource("45_qdxpi")
+region = Rect2(81, 98, 14, 13)
+
 [node name="Node2D" type="Node2D" unique_id=1961202949]
 
 [node name="PlayerNode" type="CharacterBody2D" parent="." unique_id=1056765423 groups=["player"]]
@@ -299,3 +317,33 @@ process_material = SubResource("ParticleProcessMaterial_tk6la")
 
 [node name="Muzzle" type="Node2D" parent="PlayerNode" unique_id=691682954]
 position = Vector2(-10, -20)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="PlayerNode" unique_id=917887148]
+
+[node name="TextureRect" type="TextureRect" parent="PlayerNode/CanvasLayer" unique_id=2065161622]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("42_yrxk4")
+
+[node name="Health" type="TextureRect" parent="PlayerNode/CanvasLayer" unique_id=20463105]
+offset_left = 15.0
+offset_top = 16.0
+offset_right = 128.0
+offset_bottom = 129.0
+texture = SubResource("AtlasTexture_qv10x")
+script = ExtResource("44_qv10x")
+
+[node name="ExitButton" type="TextureButton" parent="PlayerNode/CanvasLayer" unique_id=2125975815]
+offset_left = 1044.0
+offset_top = 14.0
+offset_right = 1135.0
+offset_bottom = 105.0
+texture_normal = SubResource("AtlasTexture_8nyu3")
+texture_hover = SubResource("AtlasTexture_priom")
+stretch_mode = 0
+script = ExtResource("46_7b437")
+
+[connection signal="pressed" from="PlayerNode/CanvasLayer/ExitButton" to="PlayerNode/CanvasLayer/ExitButton" method="_on_pressed"]

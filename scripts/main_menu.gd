@@ -16,3 +16,13 @@ func _on_start_pressed():
 
 func _on_quit_pressed():
 	get_tree().quit()
+	
+func _on_texture_button_toggled(button_pressed: bool):
+	# Save the state to our global Autoload
+	GameManager.is_mask_equipped = button_pressed
+	
+	if button_pressed:
+		print("Mask Equipped!")
+		# You could play a 'metal armor' sound here
+	else:
+		print("Mask Removed!")

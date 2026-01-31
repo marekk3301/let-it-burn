@@ -23,6 +23,14 @@ var muzzle_positions = {
 # We store the last direction string to know which idle to play
 var last_dir = "s"
 
+@onready var mask_texture = $CanvasLayer/TextureRect 
+
+func _ready():
+	if GameManager.is_mask_equipped:
+		mask_texture.show() 
+	else:
+		mask_texture.hide()
+
 func _physics_process(_delta):
 	# 1. Get input and move
 	var input_direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
@@ -64,10 +72,20 @@ func get_direction_from_angle(angle):
 
 #------------HEALTH------------
 var health = 100
+@onready var heart_ui = $CanvasLayer/Health 
 
 func take_damage(amount):
 	health -= amount
 	print("Health remaining: ", health)
+	
+	# 1. Calculate the percentage (0.0 to 1.0)
+	# We use float() to make sure the math is precise
+	var health_percent = float(health) / 100 # Change 100 to your max_health variable
+	
+	# 2. Call the update function we wrote for the heart
+	if heart_ui.has_method("update_heart_visual"):
+		heart_ui.update_heart_visual(health_percent)
+	
 	if health <= 0:
 		die()
 
@@ -102,3 +120,7 @@ func _process(_delta):
 		water_particles.emitting = false
 	#water_particles.global_position = $Muzzle.global_position
 	#water_particles.look_at(get_global_mouse_position())
+
+
+func _on_exit_button_pressed() -> void:
+	pass # Replace with function body.

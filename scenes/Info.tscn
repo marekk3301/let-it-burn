@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://fo7xqu0360f2" path="res://scripts/info.gd" id="1_o8i12"]
 [ext_resource type="Texture2D" uid="uid://cfmu5djfaus1r" path="res://assets/maps/freeversion.png" id="2_e34te"]
-[ext_resource type="FontFile" uid="uid://ch8pmna46sgt3" path="res://assets/fonts/Firlest-Regular.otf" id="3_gign5"]
+[ext_resource type="FontFile" uid="uid://5wbctq41031p" path="res://assets/fonts/antiquity-print.ttf" id="3_o8i12"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mwfav"]
 atlas = ExtResource("2_e34te")
@@ -35,11 +35,11 @@ z_index = 10
 y_sort_enabled = true
 layout_mode = 0
 offset_left = -77.0
-offset_top = -42.0
+offset_top = -52.0
 offset_right = 79.0
-offset_bottom = 43.0
-theme_override_fonts/normal_font = ExtResource("3_gign5")
-theme_override_font_sizes/normal_font_size = 12
+offset_bottom = 53.0
+theme_override_fonts/normal_font = ExtResource("3_o8i12")
+theme_override_font_sizes/normal_font_size = 8
 bbcode_enabled = true
 fit_content = true
 scroll_active = false
