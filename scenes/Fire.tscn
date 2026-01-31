@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dj006ph8lo1rb"]
 
 [ext_resource type="Texture2D" uid="uid://se677amgim0n" path="res://assets/misc/fire_white/loops/burning_loop_1.png" id="1_a1sx3"]
-[ext_resource type="Script" uid="uid://bexlhiwysebwe" path="res://scripts/fire.gd" id="1_p7d3r"]
+[ext_resource type="Script" uid="uid://dayy60ktw1jek" path="res://scripts/fire.gd" id="1_fcxyp"]
 [ext_resource type="Texture2D" uid="uid://dpbpfx6o4q4bp" path="res://assets/misc/fire_white/end/burning_end_1.png" id="3_2j45n"]
 [ext_resource type="Texture2D" uid="uid://cy8be58wfvx30" path="res://assets/misc/fire_white/start/burning_start_1.png" id="4_kefos"]
 
@@ -146,38 +146,38 @@ animations = [{
 size = Vector2(16, 8)
 
 [node name="Node2D" type="Node2D" unique_id=1153003675]
+script = ExtResource("1_fcxyp")
 
-[node name="FireNode" type="Area2D" parent="." unique_id=901914307]
+[node name="Area2D" type="Area2D" parent="." unique_id=901914307]
 position = Vector2(1, 0)
 collision_layer = 8
-script = ExtResource("1_p7d3r")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="FireNode" unique_id=456089236]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=456089236]
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_swqu7")
 animation = &"start"
 autoplay = "default"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FireNode" unique_id=1804543044]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1804543044]
 physics_interpolation_mode = 2
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_1cp5r")
 
-[node name="DamageTimer" type="Timer" parent="FireNode" unique_id=1978212893]
+[node name="DamageTimer" type="Timer" parent="Area2D" unique_id=1978212893]
 wait_time = 0.5
 
-[node name="ExtinguishTimer" type="Timer" parent="FireNode" unique_id=1829676926]
+[node name="ExtinguishTimer" type="Timer" parent="Area2D" unique_id=1829676926]
 
-[node name="SpreadTimer" type="Timer" parent="FireNode" unique_id=1246676498]
+[node name="SpreadTimer" type="Timer" parent="Area2D" unique_id=1246676498]
 wait_time = 5.0
 autostart = true
 
-[node name="RayCast2D" type="RayCast2D" parent="FireNode" unique_id=256799495]
+[node name="RayCast2D" type="RayCast2D" parent="Area2D" unique_id=256799495]
 
-[connection signal="body_entered" from="FireNode" to="FireNode" method="_on_body_entered"]
-[connection signal="body_exited" from="FireNode" to="FireNode" method="_on_body_exited"]
-[connection signal="input_event" from="FireNode" to="FireNode" method="_on_input_event"]
-[connection signal="mouse_entered" from="FireNode" to="FireNode" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="FireNode" to="FireNode" method="_on_mouse_exited"]
-[connection signal="timeout" from="FireNode/DamageTimer" to="FireNode" method="_on_timer_timeout"]
-[connection signal="timeout" from="FireNode/SpreadTimer" to="FireNode" method="_on_spread_timer_timeout"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_body_exited"]
+[connection signal="input_event" from="Area2D" to="." method="_on_input_event"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_mouse_exited"]
+[connection signal="timeout" from="Area2D/DamageTimer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Area2D/SpreadTimer" to="." method="_on_spread_timer_timeout"]

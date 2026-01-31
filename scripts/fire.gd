@@ -1,4 +1,4 @@
-extends Area2D
+extends Node2D
 
 @export var FILTER_GROUP = "blue_filter_items"
 @export var MAX_WATER_DISTANCE = 120.0 # Adjust this value in the Inspector
@@ -6,11 +6,12 @@ extends Area2D
 @export var damage_amount = 5
 @export var fire_spread: bool = true
 
-@onready var damage_timer = $DamageTimer
-@onready var ext_timer = $ExtinguishTimer
-@onready var spread_timer = $SpreadTimer
-@onready var anim = $AnimatedSprite2D
-@onready var ray = $RayCast2D
+@onready var area = $Area2D
+@onready var damage_timer = $Area2D/DamageTimer
+@onready var ext_timer = $Area2D/ExtinguishTimer
+@onready var spread_timer = $Area2D/SpreadTimer
+@onready var anim = $Area2D/AnimatedSprite2D
+@onready var ray = $Area2D/RayCast2D
 
 # Preload scene for efficiency
 @onready var fire_scene = load("res://scenes/Fire.tscn")
@@ -57,7 +58,6 @@ func _on_input_event(_viewport, event, _shape_idx):
 			stop_extinguishing()
 
 func _on_mouse_entered() -> void:
-	# Add the distance check here as well to prevent "hover-sniping" from far away
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and self.visible:
 		start_extinguishing()
 
@@ -67,7 +67,6 @@ func _on_mouse_exited() -> void:
 func start_extinguishing():
 	var player = get_tree().root.find_child("PlayerNode", true, false)	
 	if player:
-		# Correctly calculate distance between the fire and the player
 		var distance_to_player = global_position.distance_to(player.global_position)
 		if distance_to_player <= MAX_WATER_DISTANCE:
 			if ext_timer.is_stopped():
