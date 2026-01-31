@@ -123,7 +123,12 @@ func check_all_fires_gone():
 
 func randomize_and_start_timer():
 	#if fire_spread:
-	spread_timer.wait_time = randf_range(5.0, 10.0)
+	if get_tree().get_nodes_in_group(FILTER_GROUP).size() < 4:
+		spread_timer.wait_time = randf_range(4.0, 7.0)
+	elif get_tree().get_nodes_in_group(FILTER_GROUP).size() < 10:
+		spread_timer.wait_time = randf_range(5.0, 10.0)
+	else:
+		spread_timer.wait_time = randf_range(15.0, 20.0)
 	spread_timer.start()
 
 func _on_spread_timer_timeout():

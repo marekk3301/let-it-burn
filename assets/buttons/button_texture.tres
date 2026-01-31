@@ -1,0 +1,11 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://78lyb8j6reht"]
+
+[ext_resource type="Texture2D" uid="uid://xicq2j6faglq" path="res://assets/buttons/MediavelFree.png" id="1_0c7ww"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_826wr"]
+atlas = ExtResource("1_0c7ww")
+region = Rect2(3, 1, 71, 92)
+
+[resource]
+content_margin_top = 70.0
+texture = SubResource("AtlasTexture_826wr")

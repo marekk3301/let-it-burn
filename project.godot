@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="hackjam2026"
-run/main_scene="uid://dfj7ewwjhl5qw"
+run/main_scene="uid://dc18e5iongiuk"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameManager="*uid://dk3m1dvtudq7n"
 
 [global_group]
 

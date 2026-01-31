@@ -143,7 +143,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1cp5r"]
-size = Vector2(16, 8)
+size = Vector2(20, 15)
 
 [node name="Node2D" type="Node2D" unique_id=1153003675]
 script = ExtResource("1_fcxyp")
@@ -160,7 +160,7 @@ autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1804543044]
 physics_interpolation_mode = 2
-position = Vector2(0, -4)
+position = Vector2(0, -6.5)
 shape = SubResource("RectangleShape2D_1cp5r")
 debug_color = Color(1, 0, 0, 0.54509807)
 
